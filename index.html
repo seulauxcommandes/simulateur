@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur salaire ou dividendes 2026 | Seul aux Commandes</title>
+<meta name="description" content="Gratuit : en SASU ou en EURL, quelle répartition entre salaire et dividendes vous laisse le plus d'argent en poche en 2026 ?">
+<style>
+:root{--navy:#14213D;--amber:#F2A541;--cream:#F7F5F0;--ink:#1d2433;--mute:#5b6476}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 20px}header .w{max-width:760px;margin:auto}
+header b{display:inline-block;border-bottom:3px solid var(--amber);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:28px;margin:10px 0 4px}header p{margin:0;color:#cfd6e4}
+main{max-width:760px;margin:24px auto;padding:0 20px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px #0001}
+label{display:block;font-weight:600;margin:14px 0 4px}small{color:var(--mute);font-weight:400}
+input,select{width:100%;padding:10px;border:1px solid #cdd3dd;border-radius:8px;font:inherit}
+input[type=range]{padding:0}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;border:2px solid var(--navy);background:#fff;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.big{font-size:34px;font-weight:700;color:var(--navy)}.hl{background:#fff4e3;border-left:4px solid var(--amber);padding:12px 14px;border-radius:6px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-bottom:1px solid #eceef2;text-align:right}td:first-child,th:first-child{text-align:left}
+.cta{background:var(--navy);color:#fff;text-align:center}.cta a{display:inline-block;margin-top:10px;background:var(--amber);color:var(--navy);font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none}
+.note{font-size:13px;color:var(--mute)}
+</style></head><body>
+<header><div class="w"><b>Seul aux Commandes</b><h1>Salaire ou dividendes : combien vous reste-t-il en 2026 ?</h1><p>Entrez votre bénéfice, choisissez votre répartition, voyez ce qui arrive vraiment dans votre poche.</p></div></header>
+<main>
+<div class="card">
+<label>Forme de votre société</label>
+<div class="seg"><button id="bSASU" class="on" onclick="setF('SASU')">SASU / SAS</button><button id="bEURL" onclick="setF('EURL')">EURL / SARL (gérant majoritaire)</button></div>
+<label>Bénéfice avant votre rémunération <small>(ce que la société peut vous verser, en € par an)</small></label>
+<input id="ben" type="number" value="80000" min="0" step="1000">
+<div id="capBox" style="display:none"><label>Capital social, primes d'émission et compte courant d'associé <small>(€)</small></label><input id="cap" type="number" value="1000" min="0" step="500"></div>
+<label>Parts fiscales de votre foyer</label>
+<select id="parts"><option>1</option><option>1.5</option><option selected>2</option><option>2.5</option><option>3</option><option>3.5</option><option>4</option></select>
+<label>Imposition des dividendes</label>
+<select id="opt"><option value="pfu">Prélèvement forfaitaire unique (31,4 %)</option><option value="bar">Option pour le barème progressif (abattement de 40 %)</option></select>
+<label>Part versée en rémunération : <span id="pv">50</span> % <small>(le reste en dividendes)</small></label>
+<input id="pct" type="range" min="0" max="100" step="5" value="50">
+</div>
+<div class="card">
+<div>Avec cette répartition, il vous reste</div><div class="big" id="net">-</div><div class="note">net après cotisations, impôt sur les sociétés et impôt sur le revenu</div>
+<table id="det"></table>
+<div class="hl" id="best"></div>
+</div>
+<div class="card cta"><b>Chaque jeudi à 7 h, une décision de patron expliquée en 5 minutes.</b><br>Argent, gestion, RH, obligations : neutre, chiffré, sans jargon.<br><a href="https://seulauxcommandes.beehiiv.com/subscribe">Recevoir Seul aux Commandes, gratuit</a></div>
+<div class="note"><p><b>Méthodologie et limites du simulateur, année 2026.</b> Simulation indicative fondée sur la réglementation fiscale et sociale française applicable aux revenus de 2026.</p>
+<ul>
+<li>Impôt sur les sociétés (IS) : taux réduit de 15 % jusqu'à 42 500 € de bénéfice imposable, sous réserve de remplir les conditions d'éligibilité, puis taux normal de 25 %.</li>
+<li>Dividendes : prélèvement forfaitaire unique (PFU) de 31,4 %, comprenant 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux. Possibilité d'opter pour le barème progressif de l'impôt sur le revenu, avec abattement de 40 % sur les dividendes éligibles et CSG déductible de 6,8 % (option globale, valable pour tous les revenus du capital du foyer de l'année).</li>
+<li>Rémunération : imposition à l'impôt sur le revenu après abattement forfaitaire de 10 %, dans les limites légales, ou déduction des frais réels.</li>
+<li>Président de SAS/SASU assimilé salarié : estimation forfaitaire des cotisations patronales et salariales, à affiner selon le niveau de rémunération et les paramètres de paie.</li>
+<li>Gérant majoritaire de SARL ou gérant associé d'EURL TNS : estimation forfaitaire des cotisations sociales, à affiner selon les revenus et les règles applicables.</li>
+<li>EURL/SARL à gérance majoritaire : les dividendes dépassant 10 % de la base réglementaire (capital social, primes d'émission et compte courant d'associé selon les règles applicables) sont soumis aux cotisations sociales des travailleurs indépendants.</li>
+</ul>
+<p>Le simulateur compare les revenus nets disponibles pour le dirigeant en tenant compte du coût global pour la société, de l'IS, des cotisations sociales et de l'impôt sur le revenu.</p>
+<p>Les résultats sont indicatifs. Ils ne prennent pas nécessairement en compte les cotisations minimales, les particularités individuelles de calcul des cotisations, les droits à la retraite, les autres revenus du foyer, les crédits et réductions d'impôt, le plafonnement du quotient familial ou les contributions exceptionnelles sur les hauts revenus.</p>
+<p>Ce simulateur constitue un outil d'aide à la décision et ne remplace pas une étude personnalisée réalisée par un expert-comptable.</p></div>
+
+</main>
+<script>
+let F='SASU';const $=id=>document.getElementById(id);
+const eur=x=>Math.round(x).toLocaleString('fr-FR')+' €';
+function setF(f){F=f;$('bSASU').className=f=='SASU'?'on':'';$('bEURL').className=f=='EURL'?'on':'';$('capBox').style.display=f=='EURL'?'block':'none';run()}
+const T=[[11600,0],[29579,.11],[84577,.30],[181917,.41],[1e12,.45]];
+function ir(rev,parts){const q=rev/parts;let t=0,lo=0;for(const[hi,r]of T){if(q>lo)t+=(Math.min(q,hi)-lo)*r;lo=hi}return t*parts}
+function sim(b,p,parts,cap,bar){
+ const cost=b*p;const k=F=='SASU'?1.82:1.45;const netRem=cost/k;const cotRem=cost-netRem;
+ const res=Math.max(0,b-cost);const is=Math.min(res,42500)*.15+Math.max(0,res-42500)*.25;const div=res-is;
+ let cotDiv=0,ps=0;if(F=='EURL'){const s=.10*cap;const over=Math.max(0,div-s);cotDiv=over*.45;ps=Math.min(div,s)*.186}else ps=div*.186;
+ let irRem,irDiv;if(bar){const psBase=F=='EURL'?Math.min(div,.10*cap):div;const tot=ir(Math.max(0,netRem*.9+div*.6-psBase*.068),parts);irRem=ir(netRem*.9,parts);irDiv=tot-irRem}else{irRem=ir(netRem*.9,parts);irDiv=div*.128}
+ const net=netRem-irRem+div-cotDiv-ps-irDiv;
+ return{netRem,cotRem,is,div,cotDiv,ps,irRem,irDiv,net}}
+function run(){const b=+$('ben').value||0,p=+$('pct').value/100,parts=+$('parts').value,cap=+$('cap').value||0,bar=$('opt').value=='bar';$('pv').textContent=Math.round(p*100);
+ const r=sim(b,p,parts,cap,bar);const o=sim(b,p,parts,cap,!bar);$('net').textContent=eur(r.net);
+ $('det').innerHTML=`<tr><th>Détail</th><th>€ / an</th></tr><tr><td>Rémunération nette</td><td>${eur(r.netRem)}</td></tr><tr><td>Cotisations sur la rémunération</td><td>${eur(r.cotRem)}</td></tr><tr><td>Impôt sur les sociétés</td><td>${eur(r.is)}</td></tr><tr><td>Dividendes bruts</td><td>${eur(r.div)}</td></tr>${F=='EURL'?`<tr><td>Cotisations TNS sur dividendes</td><td>${eur(r.cotDiv)}</td></tr>`:''}<tr><td>Prélèvements sociaux sur dividendes</td><td>${eur(r.ps)}</td></tr><tr><td>Impôt sur le revenu (rémunération + dividendes)</td><td>${eur(r.irRem+r.irDiv)}</td></tr><tr><td><b>Net en poche</b></td><td><b>${eur(r.net)}</b></td></tr><tr><td>Mensuel</td><td>${eur(r.net/12)}</td></tr>`;
+ let best=0,bp=0;for(let i=0;i<=100;i+=5){const n=sim(b,i/100,parts,cap,bar).net;if(n>best){best=n;bp=i}}
+ $('best').innerHTML=bp==Math.round(p*100)?`Vous êtes sur la répartition la plus rentable selon ce calcul.`:`La répartition la plus rentable ici : <b>${bp} % en rémunération</b>, soit <b>${eur(best)}</b> net (${best-r.net>0?'+':''}${eur(best-r.net)} par rapport à votre choix). Attention : moins de salaire signifie aussi moins de retraite et de protection sociale.`;
+ if(r.div>0)$('best').innerHTML+=`<br>${o.net>r.net+1?`Avec ${bar?'le prélèvement forfaitaire unique':"l'option pour le barème"}, vous gagneriez <b>${eur(o.net-r.net)}</b> de plus à cette répartition.`:`À cette répartition, ${bar?'le barème':'le prélèvement forfaitaire unique'} est l'option la plus favorable.`}`}
+['ben','pct','parts','cap','opt'].forEach(i=>$(i).addEventListener('input',run));run();
+</script></body></html>
